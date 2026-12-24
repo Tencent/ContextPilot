@@ -1666,9 +1666,10 @@ class ToolLibrary:
                     print(f"[loadDocument] Document truncated: {len(doc_tokens)} tokens -> "
                           f"{self._max_context} tokens (dropped {truncated_count} from tail)")
                 else:
-                    half = self._max_context // 2
-                    head_tokens = doc_tokens[:half]
-                    tail_tokens = doc_tokens[-half:]
+                    # Give an odd extra token to the head. A zero tail must stay empty.
+                    tail_size = self._max_context // 2
+                    head_tokens = doc_tokens[: self._max_context - tail_size]
+                    tail_tokens = doc_tokens[len(doc_tokens) - tail_size :]
                     head_text = self.tokenizer.decode(head_tokens, skip_special_tokens=True)
                     tail_text = self.tokenizer.decode(tail_tokens, skip_special_tokens=True)
                     truncated_doc = (
