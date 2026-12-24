@@ -15,7 +15,7 @@ class ContextPilotMemoryState:
     _REL_W_FACET = 1
     _REL_VEC_THRESHOLD = 0.55
     _REL_VEC_MAX_BONUS = 5
-    _TIME_TOKEN_RE = re.compile(r"\b\d{3,4}(?:[-/]\d{1,2})?(?:[-/]\d{1,2})?\b")
+    _TIME_TOKEN_RE = re.compile(r"\b\d{3,4}(?:[-/]\d{1,2})?(?:[-/]\d{1,2})?(?=\b|[Tt]\d{2}:)")
 
     def __init__(self, notes: dict[str, dict[str, Any]]):
         self.notes = notes

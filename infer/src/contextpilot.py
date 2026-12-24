@@ -228,7 +228,7 @@ class StateManager:
             terms.add(quoted.casefold().strip())
         for token in re.findall(r"\b[A-Z][A-Za-z0-9_\-]*(?:\s+[A-Z][A-Za-z0-9_\-]*){0,4}\b", text):
             terms.add(token.casefold().strip())
-        for token in re.findall(r"\b\d{3,4}(?:[-/]\d{1,2})?(?:[-/]\d{1,2})?\b", text):
+        for token in self._TIME_TOKEN_RE.findall(text):
             terms.add(token.casefold().strip())
         return {t for t in terms if len(t) >= 2}
 
@@ -350,7 +350,7 @@ class StateManager:
                 terms.add(t)
         return {t for t in terms if t and len(t) >= 2}
 
-    _TIME_TOKEN_RE = re.compile(r"\b\d{3,4}(?:[-/]\d{1,2})?(?:[-/]\d{1,2})?\b")
+    _TIME_TOKEN_RE = re.compile(r"\b\d{3,4}(?:[-/]\d{1,2})?(?:[-/]\d{1,2})?(?=\b|[Tt]\d{2}:)")
 
     def _time_terms(self, memory):
         """Collect timestamp tokens from each episode's ``timestamp`` /
