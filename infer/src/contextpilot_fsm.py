@@ -369,6 +369,8 @@ class ContextPilotFSM(ContextPilot):
                       else [params.get("chunk_id")])
         if isinstance(raw_values, (str, int)):
             raw_values = [raw_values]
+            if tool_name == "readMultiChunks":
+                params["chunk_ids"] = raw_values
 
         normalized = []
         invalid_values = []
