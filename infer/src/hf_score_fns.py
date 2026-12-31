@@ -187,9 +187,9 @@ def _choice_correct(prediction, label) -> bool:
         prediction = prediction[0] if prediction else ""
     prediction = str(prediction).strip()
     label = str(label)
-    match = re.search(r"\b[A-D]\b(?!.*\b[A-D]\b)", prediction)
-    if match and match.group(0) in label:
-        return True
+    choices = re.findall(r"\b[A-D]\b", prediction)
+    if choices:
+        return choices[-1] in label
     if not prediction:
         return False
     if prediction[0] in "ABCD":
